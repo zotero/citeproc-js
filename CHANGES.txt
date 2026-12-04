@@ -1,4 +1,24 @@
 =========================
+Changes in version 2.5.0
+=========================
+
+- Version numbering now follows the npm package (2.x).
+- Escape quotes in URL and DOI link targets.
+- Percent-encode DOIs when prepended with https://doi.org.
+- Restore processor state when previewCitationCluster() fails.
+- Fix crash in CSL.XmlDOM and misplaced <name> for <names>
+  without <name>.
+- Cache sort-mode macro expansions and XmlJSON name lookups to
+  reduce memory usage and improve performance.
+- Fix chicago-15 page-range abbreviation for 5+ digit numbers.
+- Fix name attributes and inherited name delimiter with literal
+  names.
+- Fix word splitting in case conversion.
+- Fix incorrectly title-cased volume-title.
+- Fix condition on locators.
+- Update MULTI_FIELDS to include additional variables.
+
+=========================
 Changes in version 1.4.61
 =========================
 
