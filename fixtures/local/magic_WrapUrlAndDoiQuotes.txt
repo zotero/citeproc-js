@@ -1,0 +1,65 @@
+>>===== MODE =====>>
+bibliography
+<<===== MODE =====<<
+
+
+
+>>===== RESULT =====>>
+<div class="csl-bib-body">
+  <div class="csl-entry">URL with quotes, <a href="https://example.com/&#34; onmouseover=&#34;alert(1)">https://example.com/" onmouseover="alert(1)</a></div>
+  <div class="csl-entry">DOI with HTTPS prefix and quotes, <a href="https://example.com/&#34; onmouseover=&#34;alert(1)">https://example.com/" onmouseover="alert(1)</a></div>
+</div>
+<<===== RESULT =====<<
+
+
+>>===== OPTIONS =====>>
+{
+    "wrap_url_and_doi": true
+}
+<<===== OPTIONS =====<<
+
+
+>>===== CSL =====>>
+<style
+      xmlns="http://purl.org/net/xbiblio/csl"
+      class="note"
+      version="1.0">
+  <info>
+    <id />
+    <title />
+    <updated>2009-08-10T04:49:00+09:00</updated>
+  </info>
+  <citation>
+    <layout>
+      <text value="DUMMY"/>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout>
+      <group delimiter=", ">
+        <text variable="title" />
+        <text variable="URL" />
+        <text variable="DOI" />
+      </group>
+    </layout>
+  </bibliography>
+</style>
+<<===== CSL =====<<
+
+
+>>===== INPUT =====>>
+[
+    {
+        "title": "URL with quotes",
+        "URL": "https://example.com/\" onmouseover=\"alert(1)",
+        "id": "ITEM-1",
+        "type": "book"
+    },
+    {
+        "title": "DOI with HTTPS prefix and quotes",
+        "DOI": "https://example.com/\" onmouseover=\"alert(1)",
+        "id": "ITEM-2",
+        "type": "book"
+    }
+]
+<<===== INPUT =====<<

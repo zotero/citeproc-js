@@ -134,14 +134,14 @@ CSL.Output.Formats.prototype.html = {
         }
     },
     "@URL/true": function (state, str) {
-        return "<a href=\"" + str + "\">" + str + "</a>";
+        return "<a href=\"" + str.replace(/"/g, "&#34;") + "\">" + str + "</a>";
     },
     "@DOI/true": function (state, str) {
         var doiurl = str;
         if (!str.match(/^https?:\/\//)) {
             doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(str);
         }
-        return "<a href=\"" + doiurl + "\">" + str + "</a>";
+        return "<a href=\"" + doiurl.replace(/"/g, "&#34;") + "\">" + str + "</a>";
     }
 };
 
