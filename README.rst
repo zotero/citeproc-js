@@ -54,7 +54,7 @@ drop the item into it, jot a description of the problem in the
 Abstract field, and sync again.
 
 For errors not associated with a particular style or item, file
-reports on the `citeproc-js GitHub tracker <https://github.com/juris-m/citeproc-js/issues>`.
+reports on the `citeproc-js GitHub tracker <https://github.com/zotero/citeproc-js/issues>`__.
 
 ----------------------
 Building the processor
@@ -107,7 +107,7 @@ probably what you will want for most purposes today.
 The following command will pull the sources of the processor and
 supporting files::
 
-  git clone --recursive https://github.com/Juris-M/citeproc-js.git
+  git clone --recursive https://github.com/zotero/citeproc-js
 
 Directories of the repository contain a number of tools used for
 development and testing:
