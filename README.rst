@@ -5,11 +5,12 @@
 A JavaScript implementation of the Citation Style Language
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:Authors: Frank Bennett
+:Maintainer: `Zotero`_
+:Original author: Frank Bennett
 
 
-.. image:: https://github.com/Juris-M/citeproc-js/actions/workflows/ci.yml/badge.svg
-   :target: https://github.com/Juris-M/citeproc-js/actions/workflows/ci.yml
+.. image:: https://github.com/zotero/citeproc-js/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/zotero/citeproc-js/actions/workflows/ci.yml
 
 -----
 About
