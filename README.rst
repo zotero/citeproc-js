@@ -60,7 +60,7 @@ reports on the `citeproc-js GitHub tracker <https://github.com/zotero/citeproc-j
 Building the processor
 ----------------------
 
-The processor files `citeproc.js`` and ``citeproc_commonjs.js`` are built
+The processor files ``citeproc.js`` and ``citeproc_commonjs.js`` are built
 automatically when tests are run (see below).
 
 -------------
