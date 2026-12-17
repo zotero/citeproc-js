@@ -74,9 +74,11 @@ can be run from a ``git`` clone of this repository after installing the
     ``git``
         Needed to fetch a clone of the ``citeproc-js`` repository on GitHub.
     ``node.js``
-        Any recent-ish version should work. Version 7 is used for automated testing.
+        Any recent-ish version should work. Version 16 is used for automated testing.
     ``mocha``
-        Install Mocha globally with ``npm install --global mocha``.
+        Install Mocha globally with ``npm install --global "mocha@<12"``.
+        Mocha 12 is incompatible with ``citeproc-test-runner`` and fails
+        before any test runs.
     ``java``
         This is used to perform schema validation. Browser extension is not
         required, a basic command-line install is all you need.
