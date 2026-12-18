@@ -2757,8 +2757,18 @@ CSL.getSortCompare = function (default_locale) {
     if (!default_locale) {
         default_locale = "en-US";
     }
+
+    var collate;
+    try {
+        collate = new Intl.Collator(default_locale, strcmp_opts).compare;
+    } catch (e) {
+        collate = function (a, b) {
+            return a.localeCompare(b, default_locale, strcmp_opts);
+        };
+    }
+
     strcmp = function (a, b) {
-        return CSL.toLocaleLowerCase.call(me, a).localeCompare(CSL.toLocaleLowerCase.call(me, b),default_locale,strcmp_opts);
+        return collate(CSL.toLocaleLowerCase.call(me, a), CSL.toLocaleLowerCase.call(me, b));
     };
     var stripPunct = function (str) {
         return str.replace(/^[\[\]\'\"]*/g, "");
@@ -5245,11 +5255,12 @@ CSL.Output.Queue.prototype.openLevel = function (token) {
     } else if ("undefined" === typeof token) {
         blob = new CSL.Blob(undefined, this.formats.value().empty, "empty");
     } else {
-        if (!this.formats.value() || !this.formats.value()[token]) {
+        var formatsValue = this.formats.value();
+        if (!formatsValue || !formatsValue[token]) {
             CSL.error("CSL processor error: call to nonexistent format token \"" + token + "\"");
         }
         // delimiter, prefix, suffix, decorations from token
-        blob = new CSL.Blob(undefined, this.formats.value()[token], token);
+        blob = new CSL.Blob(undefined, formatsValue[token], token);
     }
     curr = this.current.value();
     if (!this.state.tmp.just_looking && this.checkNestedBrace) {
@@ -17574,7 +17585,7 @@ CSL.Stack.prototype.pop = function () {
  * the main code.</p>
  */
 CSL.Stack.prototype.value = function () {
-    return this.mystack.slice(-1)[0];
+    return this.mystack[this.mystack.length - 1];
 };
 
 
@@ -21450,6 +21461,8 @@ CSL.Util.FlipFlopper = function(state) {
         };
     }());
 
+    var _apostropheRex = new RegExp("(" + CSL.ROMANESQUE_REGEXP.source + ")\u2019(" + CSL.ROMANESQUE_REGEXP.source + ")", "g");
+
     function _tryOpen(tag, pos) {
         var params = _nestingState[_nestingState.length - 1];
         if (!params || tag.match(params.opener)) {
@@ -21511,9 +21524,12 @@ CSL.Util.FlipFlopper = function(state) {
     
     function _doppelString(str) {
         var forcedSpaces = [];
-        // Normalize markup
-        str = str.replace(/(<span)\s+(style=\"font-variant:)\s*(small-caps);?\"[^>]*(>)/g, "$1 $2$3;\"$4");
-        str = str.replace(/(<span)\s+(class=\"no(?:case|decor)\")[^>]*(>)/g, "$1 $2$3");
+        // Normalize markup. Checking first via `indexOf` is an optimization - most strings won't have a <span>
+        // so the two replaces would be no-ops.
+        if (str.indexOf("<span") > -1) {
+            str = str.replace(/(<span)\s+(style=\"font-variant:)\s*(small-caps);?\"[^>]*(>)/g, "$1 $2$3;\"$4");
+            str = str.replace(/(<span)\s+(class=\"no(?:case|decor)\")[^>]*(>)/g, "$1 $2$3");
+        }
 
         var match = str.match(_tagRex.matchAll);
         if (!match) {
@@ -21713,8 +21729,10 @@ CSL.Util.FlipFlopper = function(state) {
         if (str.slice(0, 1) === " " && !str.match(/^\s+[\'\"]/)) {
             leadingSpace = true;
         }
-        var rex = new RegExp("(" + CSL.ROMANESQUE_REGEXP.source + ")\u2019(" + CSL.ROMANESQUE_REGEXP.source + ")", "g");
-        var str = " " + str.replace(rex, "$1\'$2");
+        // Most strings won't have U+2019 so _apostropheRex wouldn't match. In these cases, it's
+        // slighly faster to check first via `indexOf`. But the more important optimization is not
+        // to define the regexp inside this function.
+        var str = " " + (str.indexOf("\u2019") === -1 ? str : str.replace(_apostropheRex, "$1\'$2"));
         var doppel = _doppelString(str);
         if (doppel.tags.length === 0) {
             return;

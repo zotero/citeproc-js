@@ -17,8 +17,18 @@ CSL.getSortCompare = function (default_locale) {
     if (!default_locale) {
         default_locale = "en-US";
     }
+
+    var collate;
+    try {
+        collate = new Intl.Collator(default_locale, strcmp_opts).compare;
+    } catch (e) {
+        collate = function (a, b) {
+            return a.localeCompare(b, default_locale, strcmp_opts);
+        };
+    }
+
     strcmp = function (a, b) {
-        return CSL.toLocaleLowerCase.call(me, a).localeCompare(CSL.toLocaleLowerCase.call(me, b),default_locale,strcmp_opts);
+        return collate(CSL.toLocaleLowerCase.call(me, a), CSL.toLocaleLowerCase.call(me, b));
     };
     var stripPunct = function (str) {
         return str.replace(/^[\[\]\'\"]*/g, "");

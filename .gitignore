@@ -5,3 +5,5 @@ node_modules
 test
 .cslValidationPos
 cslrun.yaml
+bench/items.json
+bench/*.cpuprofile

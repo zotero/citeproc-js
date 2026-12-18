@@ -80,7 +80,7 @@ CSL.Stack.prototype.pop = function () {
  * the main code.</p>
  */
 CSL.Stack.prototype.value = function () {
-    return this.mystack.slice(-1)[0];
+    return this.mystack[this.mystack.length - 1];
 };
 
 

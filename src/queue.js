@@ -131,11 +131,12 @@ CSL.Output.Queue.prototype.openLevel = function (token) {
     } else if ("undefined" === typeof token) {
         blob = new CSL.Blob(undefined, this.formats.value().empty, "empty");
     } else {
-        if (!this.formats.value() || !this.formats.value()[token]) {
+        var formatsValue = this.formats.value();
+        if (!formatsValue || !formatsValue[token]) {
             CSL.error("CSL processor error: call to nonexistent format token \"" + token + "\"");
         }
         // delimiter, prefix, suffix, decorations from token
-        blob = new CSL.Blob(undefined, this.formats.value()[token], token);
+        blob = new CSL.Blob(undefined, formatsValue[token], token);
     }
     curr = this.current.value();
     if (!this.state.tmp.just_looking && this.checkNestedBrace) {
