@@ -1,0 +1,104 @@
+>>===== MODE =====>>
+bibliography
+<<===== MODE =====<<
+
+
+A DOI shown alone keeps its characters, and only the link target is
+percent-encoded, once. With wrap_url_and_doi the text showed "%3C"
+for "<" and the link led to "%253C".
+
+https://github.com/zotero/zotero/issues/5557
+
+
+
+>>===== RESULT =====>>
+<div class="csl-bib-body">
+  <div class="csl-entry">Bare DOI, doi:<a href="https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q">10.1002/(SICI)1097-4679(199901)55:1&#60;1::AID-JCLP1&#62;3.0.CO;2-Q</a></div>
+  <div class="csl-entry">DOI with brackets and a percent sign, doi:<a href="https://doi.org/10.1000/x%5B1%5D%2520">10.1000/x[1]%20</a></div>
+  <div class="csl-entry">DOI with ampersand, doi:<a href="https://doi.org/10.1000/a&#38;b">10.1000/a&#38;b</a></div>
+</div>
+<<===== RESULT =====<<
+
+
+>>===== OPTIONS =====>>
+{
+    "wrap_url_and_doi": true
+}
+<<===== OPTIONS =====<<
+
+>>===== CITATIONS =====>>
+[
+    [
+        {
+            "citationID": "CITATION-1",
+            "citationItems": [
+                {
+                    "id": "ITEM-1"
+                },
+                {
+                    "id": "ITEM-2"
+                },
+                {
+                    "id": "ITEM-3"
+                }
+            ],
+            "properties": {
+                "noteIndex": 1
+            }
+        },
+        [],
+        []
+    ]
+]
+<<===== CITATIONS =====<<
+
+
+>>===== CSL =====>>
+<style
+      xmlns="http://purl.org/net/xbiblio/csl"
+      class="note"
+      version="1.0">
+  <info>
+    <id />
+    <title />
+    <updated>2009-08-10T04:49:00+09:00</updated>
+  </info>
+  <citation>
+    <layout>
+      <text value="DUMMY"/>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout>
+      <group delimiter=", ">
+        <text variable="title" />
+        <text variable="DOI" prefix="doi:"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
+<<===== CSL =====<<
+
+
+>>===== INPUT =====>>
+[
+   {
+        "title": "Bare DOI",
+        "DOI": "10.1002/(SICI)1097-4679(199901)55:1<1::AID-JCLP1>3.0.CO;2-Q",
+        "id": "ITEM-1",
+        "type": "book"
+   },
+   {
+        "title": "DOI with brackets and a percent sign",
+        "DOI": "10.1000/x[1]%20",
+        "id": "ITEM-2",
+        "type": "book"
+   },
+   {
+        "title": "DOI with ampersand",
+        "DOI": "10.1000/a&b",
+        "id": "ITEM-3",
+        "type": "book"
+   }
+]
+<<===== INPUT =====<<

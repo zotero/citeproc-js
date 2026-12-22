@@ -139,7 +139,9 @@ CSL.Output.Formats.prototype.html = {
     "@DOI/true": function (state, str) {
         var doiurl = str;
         if (!str.match(/^https?:\/\//)) {
-            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(str);
+            // str is escaped by text_escape: encode the DOI itself
+            var doi = str.replace(/&#60;/g, "<").replace(/&#62;/g, ">").replace(/&#38;/g, "&");
+            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(doi).replace(/&/g, "&#38;");
         }
         return "<a href=\"" + doiurl.replace(/"/g, "&#34;") + "\">" + str + "</a>";
     }
@@ -561,7 +563,9 @@ CSL.Output.Formats.prototype.fo = {
     "@DOI/true": function (state, str) {
         var doiurl = str;
         if (!str.match(/^https?:\/\//)) {
-            doiurl = "https://doi.org/" + str;
+            // str is escaped by text_escape: encode the DOI itself
+            var doi = str.replace(/&#60;/g, "<").replace(/&#62;/g, ">").replace(/&#38;/g, "&");
+            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(doi).replace(/&/g, "&#38;");
         }
         return "<fo:basic-link external-destination=\"url('" + doiurl + "')\">" + str + "</fo:basic-link>";
     }

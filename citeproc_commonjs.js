@@ -15707,14 +15707,18 @@ CSL.Node.text = {
                                                 value = value.replace(/https?:\/\//, "");
                                             }
                                         }
-                                        if (this.variables[0] === "DOI") {
+                                        // Whether the value is wrapped in a link below
+                                        var wrapLink = state.opt.development_extensions.wrap_url_and_doi
+                                            && (!this.decorations.length || this.decorations[0][0] !== "@" + this.variables[0]);
+                                        // A link-wrapped DOI is encoded below, once
+                                        if (this.variables[0] === "DOI" && !wrapLink) {
                                             if (!value.match(/^https?:\/\//) && this.strings.prefix && this.strings.prefix.match(/^.*https:\/\/doi\.org\/$/)) {
                                                 value = CSL.Util.encodeDoiForUrl(value);
                                             }
                                         }
                                         // true is for non-suppression of periods
                                         if (state.opt.development_extensions.wrap_url_and_doi) {
-                                            if (!this.decorations.length || this.decorations[0][0] !== "@" + this.variables[0]) {
+                                            if (wrapLink) {
                                                 // Special-casing to fix https://github.com/Juris-M/citeproc-js/issues/57
                                                 // clone current token, to avoid collateral damage
                                                 var clonetoken = CSL.Util.cloneToken(this);
@@ -15740,7 +15744,11 @@ CSL.Node.text = {
                                                         // set any string prefix on the clone
                                                         clonetoken.strings.prefix = this.strings.prefix.slice(0, clonetoken.strings.prefix.length-16);
                                                     }
-                                                    if (!value.match(/^https?:\/\//)) {
+                                                    // A DOI shown after https://doi.org/ is part of
+                                                    // the URL and is percent-encoded with it. A DOI
+                                                    // shown alone keeps its characters: the @DOI
+                                                    // decoration encodes it for the link target.
+                                                    if (prefix) {
                                                         value = CSL.Util.encodeDoiForUrl(value);
                                                     }
                                                     // cast a text blob
@@ -22358,7 +22366,9 @@ CSL.Output.Formats.prototype.html = {
     "@DOI/true": function (state, str) {
         var doiurl = str;
         if (!str.match(/^https?:\/\//)) {
-            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(str);
+            // str is escaped by text_escape: encode the DOI itself
+            var doi = str.replace(/&#60;/g, "<").replace(/&#62;/g, ">").replace(/&#38;/g, "&");
+            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(doi).replace(/&/g, "&#38;");
         }
         return "<a href=\"" + doiurl.replace(/"/g, "&#34;") + "\">" + str + "</a>";
     }
@@ -22780,7 +22790,9 @@ CSL.Output.Formats.prototype.fo = {
     "@DOI/true": function (state, str) {
         var doiurl = str;
         if (!str.match(/^https?:\/\//)) {
-            doiurl = "https://doi.org/" + str;
+            // str is escaped by text_escape: encode the DOI itself
+            var doi = str.replace(/&#60;/g, "<").replace(/&#62;/g, ">").replace(/&#38;/g, "&");
+            doiurl = "https://doi.org/" + CSL.Util.encodeDoiForUrl(doi).replace(/&/g, "&#38;");
         }
         return "<fo:basic-link external-destination=\"url('" + doiurl + "')\">" + str + "</fo:basic-link>";
     }

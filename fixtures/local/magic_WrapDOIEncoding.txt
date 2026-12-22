@@ -1,0 +1,104 @@
+>>===== MODE =====>>
+bibliography
+<<===== MODE =====<<
+
+
+A DOI shown after https://doi.org/ is part of the URL and is
+percent-encoded once, in the text and in the link target. It was
+encoded twice with wrap_url_and_doi, so the link led to "%253C".
+
+https://github.com/zotero/zotero/issues/5557
+
+
+
+>>===== RESULT =====>>
+<div class="csl-bib-body">
+  <div class="csl-entry">Bare DOI, <a href="https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q">https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q</a></div>
+  <div class="csl-entry">DOI with HTTPS prefix, <a href="https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q">https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q</a></div>
+  <div class="csl-entry">DOI with ampersand, <a href="https://doi.org/10.1000/a&#38;b">https://doi.org/10.1000/a&#38;b</a></div>
+</div>
+<<===== RESULT =====<<
+
+
+>>===== OPTIONS =====>>
+{
+    "wrap_url_and_doi": true
+}
+<<===== OPTIONS =====<<
+
+>>===== CITATIONS =====>>
+[
+    [
+        {
+            "citationID": "CITATION-1",
+            "citationItems": [
+                {
+                    "id": "ITEM-1"
+                },
+                {
+                    "id": "ITEM-2"
+                },
+                {
+                    "id": "ITEM-3"
+                }
+            ],
+            "properties": {
+                "noteIndex": 1
+            }
+        },
+        [],
+        []
+    ]
+]
+<<===== CITATIONS =====<<
+
+
+>>===== CSL =====>>
+<style
+      xmlns="http://purl.org/net/xbiblio/csl"
+      class="note"
+      version="1.0">
+  <info>
+    <id />
+    <title />
+    <updated>2009-08-10T04:49:00+09:00</updated>
+  </info>
+  <citation>
+    <layout>
+      <text value="DUMMY"/>
+    </layout>
+  </citation>
+  <bibliography>
+    <layout>
+      <group delimiter=", ">
+        <text variable="title" />
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
+<<===== CSL =====<<
+
+
+>>===== INPUT =====>>
+[
+   {
+        "title": "Bare DOI",
+        "DOI": "10.1002/(SICI)1097-4679(199901)55:1<1::AID-JCLP1>3.0.CO;2-Q",
+        "id": "ITEM-1",
+        "type": "book"
+   },
+   {
+        "title": "DOI with HTTPS prefix",
+        "DOI": "https://doi.org/10.1002/(SICI)1097-4679(199901)55:1%3C1::AID-JCLP1%3E3.0.CO;2-Q",
+        "id": "ITEM-2",
+        "type": "book"
+   },
+   {
+        "title": "DOI with ampersand",
+        "DOI": "10.1000/a&b",
+        "id": "ITEM-3",
+        "type": "book"
+   }
+]
+<<===== INPUT =====<<
